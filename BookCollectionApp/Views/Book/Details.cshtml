@@ -1,0 +1,68 @@
+﻿@model BookCollectionApp.Models.Entities.Book
+
+@{
+    ViewData["Title"] = "Detail Buku";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-book"></i> Detail Buku
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <strong>Code Buku</strong>
+                    </div>
+                    <div class="col-md-9">
+                        <span class="badge bg-info text-dark">@Model.Code</span>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <strong>Judul Buku</strong>
+                    </div>
+                    <div class="col-md-9">
+                        <h5 class="mb-0">@Model.Title</h5>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <strong>Deskripsi</strong>
+                    </div>
+                    <div class="col-md-9">
+                        <p class="mb-0">@Model.Description</p>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <strong>Tanggal Dibuat</strong>
+                    </div>
+                    <div class="col-md-9">
+                        @Model.CreatedDate.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="d-flex gap-2 justify-content-end">
+                    <a asp-action="Index" class="btn btn-secondary">Kembali</a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Hapus</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
